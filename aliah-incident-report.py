@@ -22,10 +22,6 @@ def submit():
         else:
             return "Rejected"
 
-    print("Report submitted successfully.")
-    # print("Assigned Report ID: ", primarykey_id)
-    print("Report submitted successfully.")
-
     newReport = {
         "report_id": reportIdCounter,
         "name": name,
@@ -37,6 +33,10 @@ def submit():
     }
     list_of_reports.append(newReport)
     reportIdCounter += 1
+
+    print("Report submitted successfully.")
+    # print("Assigned Report ID: ", primarykey_id)
+    print("Report submitted successfully.")
 
 def review():
     print("=== ALL SUBMITTED REPORTS ===")
