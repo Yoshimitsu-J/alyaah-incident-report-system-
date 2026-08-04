@@ -9,7 +9,9 @@ def submit():
     priority = input("\nEnter priority (low/medium/high): ").strip().lower()
     evidence = input("\nIs there evidence attached? (yes/no): ").strip().lower()
     description = input("\nEnter description: ").strip().lower()
-    
+
+    reportIdCounter = 1
+
     def createReportStatus():
         if incident == "not valid":
             return "Rejected"
@@ -21,7 +23,7 @@ def submit():
             return "On Progress"
         else:
             return "Rejected"
-
+        
     newReport = {
         "report_id": reportIdCounter,
         "name": name,
