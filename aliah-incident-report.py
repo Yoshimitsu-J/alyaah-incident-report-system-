@@ -12,6 +12,7 @@ def submit():
 
     reportIdCounter = 1
 
+
     def createReportStatus():
         if incident == "not valid":
             return "Rejected"
