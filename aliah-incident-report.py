@@ -1,5 +1,6 @@
 # storages
 list_of_id = []
+reportIdCounter = 1
 
 def submit():
     print("=== SUBMIT NEW REPORT === ")
@@ -7,8 +8,20 @@ def submit():
     incident = input("\nEnter incident type (lost id/room issue/lab equipment damage/bullying): ").strip().lower()
     priority = input("\nEnter priority (low/medium/high): ").strip().lower()
     evidence = input("\nIs there evidence attached? (yes/no): ").strip().lower()
-    status = input("\nStatus (On Progress/For Review/Completed): ").strip().lower()
+    description = input("\nEnter description:").strip().lower()
     # primarykey_id =
+
+    def createReportStatus():
+        if incident == "not valid":
+            return "Rejected"
+        elif incident == "valid" and len(description) < 10:
+            return "Report needs revision"
+        elif incident == "valid" and priority == "high" and evidence == "yes":
+            return "For Review"
+        elif incident == "valid" and priority == "low":
+            return "On Progress"
+        else:
+            return "Rejected"
 
     print("Report submitted successfully.")
     # print("Assigned Report ID: ", primarykey_id)
@@ -21,11 +34,11 @@ def review():
 def update():
     print("=== UPDATE REPORT STATUS ===")
     targetID = input("\nReport ID:").strip().lower()
-    nameToUpdate = input("\nReporter Name:").strip().lower()
-    incidentToUpdate = input("\nEnter incident type:").strip().lower()
-    priorityToUpdate = input("\nEnter priority:").strip().lower()
+    nameToUpdate = input("\nEnter reporter name:").strip().lower()
+    incidentToUpdate = input("\nEnter incident type (lost id/room issue/lab equipment damage/bullying): ").strip().lower()
+    priorityToUpdate = input("\nEnter priority (low/medium/high): ").strip().lower()
+    evidenceToUpdate = input("\nIs there evidence attached? (yes/no): ").strip().lower()
     descriptionToUpdate = input("\nEnter description:").strip().lower()
-    evidenceToUpdate = input("\nEnter evidence:").strip().lower()
 
 def count():
     print("=== REPORT STATUS COUNTS === ")
