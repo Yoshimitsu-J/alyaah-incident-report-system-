@@ -1,16 +1,15 @@
 # storages
-list_of_id = []
+list_of_reports = []
 reportIdCounter = 1
 
 def submit():
     print("=== SUBMIT NEW REPORT === ")
-    name = input("\nEnter reporter name:").strip().lower()
+    name = input("\nEnter reporter name: ").strip().lower()
     incident = input("\nEnter incident type (lost id/room issue/lab equipment damage/bullying): ").strip().lower()
     priority = input("\nEnter priority (low/medium/high): ").strip().lower()
     evidence = input("\nIs there evidence attached? (yes/no): ").strip().lower()
-    description = input("\nEnter description:").strip().lower()
-    # primarykey_id =
-
+    description = input("\nEnter description: ").strip().lower()
+    
     def createReportStatus():
         if incident == "not valid":
             return "Rejected"
@@ -26,6 +25,18 @@ def submit():
     print("Report submitted successfully.")
     # print("Assigned Report ID: ", primarykey_id)
     print("Report submitted successfully.")
+
+    newReport = {
+        "report_id": reportIdCounter,
+        "name": name,
+        "incident": incident,
+        "priority": priority,
+        "evidence": evidence,
+        "description": description,
+        "status": createReportStatus()
+    }
+    list_of_reports.append(newReport)
+    reportIdCounter += 1
 
 def review():
     print("=== ALL SUBMITTED REPORTS ===")
